@@ -1,0 +1,75 @@
+---
+title: "Assignment7"
+author: "Hania"
+format:
+  html:
+    embed-resources: true
+editor: visual
+---
+
+## Libraries
+
+I load the tidyr and dplyr libraries for data transformation and manipulation.
+
+```{r}
+#| message: false
+library(tidyr)
+library(dplyr)
+```
+
+## Task 1
+
+I load the iris dataset and use the pivot_longer() function to transform it into a long format with three columns: Species, Trait and Size.
+
+```{r}
+data(iris)
+
+iris_long <- pivot_longer(
+  iris,
+  cols = -Species,
+  names_to = "Trait",
+  values_to = "Size"
+)
+
+head(iris_long)
+```
+
+## Task 2.1
+
+I group the data by species and trait using group_by() and calculate the mean size for each group using summarise().
+
+```{r}
+grouped_iris <- group_by(iris_long, Species, Trait)
+
+mean_iris <- summarise(grouped_iris, Mean = mean(Size))
+
+mean_iris
+```
+
+## Task 2.2
+
+First, I filter the dataset to select only virginica and versicolor species. Then, I group the data by species and trait and calculate the maximum size for each group.
+
+```{r}
+filtered_iris <- filter(iris_long, Species == "virginica" | Species == "versicolor")
+
+grouped_filtered <- group_by(filtered_iris, Species, Trait)
+
+max_iris <- summarise(grouped_filtered, Maximum = max(Size))
+
+max_iris
+```
+
+## Task 2.3
+
+I group the data by species and trait, add a column with the mean size for each group and count how many observations are above the mean.
+
+```{r}
+grouped_iris <- group_by(iris_long, Species, Trait)
+
+iris_with_mean <- mutate(grouped_iris, Mean = mean(Size))
+
+above_mean <- summarise(iris_with_mean, Count = sum(Size > Mean))
+
+above_mean
+```
