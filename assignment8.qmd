@@ -1,0 +1,59 @@
+---
+title: "Interactive gene expression analysis"
+author: "Hania"
+format:
+  html:
+    embed-resources: true
+editor: visual
+---
+
+## Previous figure
+
+![Original GNH plot](work_files/gnh.png)
+
+## Research question
+
+How does the Gross National Happiness (GNH) Index differ between men and women in Bhutan compared to the national index?
+
+```{r}
+library(ggplot2)
+library(plotly)
+
+GNH <- data.frame(
+  Gender = c("Female", "Male"),
+  Index = c(0.704, 0.783)
+)
+```
+
+## Data visualization
+
+```{r}
+p <- ggplot(GNH, aes(x = Gender, y = Index)) +
+  geom_col(fill = "steelblue", width = 0.5) +
+  geom_hline(yintercept = 0.737, color = "darkred", linetype = "dashed") +
+  ylim(0, 1) +
+  labs(
+    title = "GNH Index by Gender in Bhutan",
+    subtitle = "Dashed line: National GNH Index (0.737)",
+    x = "Gender",
+    y = "GNH Index",
+    caption = "Source: World Happiness Report 2012, Figure 12"
+  ) +
+ theme_minimal()
+
+p
+```
+
+## Interactive visualization
+
+```{r}
+ggplotly(p)
+```
+
+## Explanation and results
+
+The original graph used 3D bars and a truncated Y-axis, which visually exaggerated the difference between men and women.
+
+I chose a simple 2D bar plot with a Y-axis ranging from 0 to 1. I also used a consistent color for both bars and replaced the national index bar with a horizontal reference line.
+
+The graph shows that the GNH Index is higher for men (0.783) than for women (0.704). The national index is 0.737. The interactive version allows users to explore the exact values by hovering over the bars.
